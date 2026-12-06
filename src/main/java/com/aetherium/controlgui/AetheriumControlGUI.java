@@ -30,7 +30,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         getServer().getMessenger().registerIncomingPluginChannel(this, DATA_CHANNEL, this);
         getServer().getMessenger().registerOutgoingPluginChannel(this, DATA_CHANNEL);
         loadCatalog();
-        getLogger().info("AETHERIUM Control GUI 0.3.0 enabled; UI and catalogue channels registered.");
+        getLogger().info("AETHERIUM Control GUI 0.3.1 enabled; UI and catalogue channels registered.");
     }
 
     @Override
