@@ -1,0 +1,9 @@
+# AETHERIUM server-authoritative catalog.
+# Empty by default: no demo races/classes/skills or invented stats are shown.
+# Add real entries under catalog.races, catalog.classes or catalog.skills.
+# Every entry may define: name, description, lore, image, attributes,
+# advantages, disadvantages, abilities, requirements and evolutions.
+catalog:
+  races: {}
+  classes: {}
+  skills: {}
