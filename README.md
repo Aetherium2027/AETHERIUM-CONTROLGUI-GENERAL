@@ -1,10 +1,14 @@
 # AETHERIUM Control GUI General
 
-Plugin Paper 1.21.4 / Java 21. Autoridad de comandos, permisos y acciones administrativas de AETHERIUM UI 2.0.
+Plugin Paper 1.21.4 / Java 21. Autoridad de comandos, permisos, catálogos y acciones de AETHERIUM UI 2.0.
 
-- `/aetherium`: menú de jugador.
-- `/arquitecto`: panel exclusivo con permiso `aetherium.architect`.
-- Adaptadores hacia sistemas anteriores.
-- Toda acción sensible se valida en el servidor.
+Versión actual: `0.3.7`.
 
-El protocolo compartido está en `docs/UI-PROTOCOL.md`.
+- `/aetherium`: abre el Nexus del jugador.
+- `/arquitecto`: abre el Centro de Control; requiere `aetherium.architect`.
+- Publica `aetherium:ui` para abrir las rutas del cliente y `aetherium:data` para catálogos, selecciones y habilidades.
+- Razas y clases se guardan a través de Core API; habilidades se equipan mediante el servicio de Skill-Forge.
+- `skillbar.cast:<1-8>` solo enruta al comando `/skillbar cast <slot>`; Skill-Forge conserva la validación de clase, requisitos, coste, enfriamiento y ejecución.
+- El servidor es la autoridad: el cliente no puede confirmar selecciones ni enviar estadísticas, permisos o IDs de habilidades para saltarse validaciones.
+
+Protocolo técnico: `docs/UI-PROTOCOL.md` y `docs/PROTOCOL.md`.
