@@ -1,3 +1,9 @@
+## 0.3.3
+- Registers a built-in provider that saves race and class choices through the Aetherium Core API character service.
+- Enforces first-choice/reselection permission checks on the server and reports success only after Core API confirms persistence.
+- Keeps skill selection safely rejected until Skill-Forge exposes a real server-side selection and persistence API.
+- Adds AetheriumCoreAPI as an optional soft dependency; CONTROLGUI remains loadable without it.
+
 ## 0.3.2
 - Added the public `AetheriumProgressionProvider` service interface for race, class and skill systems.
 - Selection requests now call the registered server-side provider and return accepted only when that provider confirms success.
