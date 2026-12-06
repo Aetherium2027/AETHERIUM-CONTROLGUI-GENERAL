@@ -53,3 +53,8 @@ CONTROLGUI discovers registered providers and routes each category to a provider
 - Class: connected to Core API persistence.
 - Skill: pending a public Skill-Forge selection/persistence API.
 - A successful GitHub Actions build confirms compilation and artifact packaging, not an in-game server test.
+
+
+## Skill-Forge loadout provider (0.3.5)
+
+The built-in provider also supports `SKILL`. It resolves the public `AetheriumSkillLoadoutApi` service from `AetheriumSkillForge` and calls `equipFirstAvailable(player, entryId)`. Skill-Forge validates the active catalog, class/evolution access and persistent write, then equips the selection in the first free slot (1–8). A duplicate, incompatible skill, full bar, missing service or failed save returns a rejected `catalog.result`. CONTROLGUI never treats a request as successful before Skill-Forge confirms persistence.
