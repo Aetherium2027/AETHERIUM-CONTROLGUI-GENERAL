@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+- Envía fichas de razas, clases y habilidades en páginas de cuatro registros.
+- Añade respuesta de validación para solicitudes de selección sin ejecutar todavía cambios de progresión.
+- Enmarca las cadenas de datos con el formato Minecraft String para interoperar con Fabric.
+
+# Changelog
+
 ## 0.1.0
 - Base inicial del plugin Paper 1.21.4.
 - Comandos /aetherium y /arquitecto.
