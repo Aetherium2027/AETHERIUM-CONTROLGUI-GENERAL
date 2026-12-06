@@ -107,9 +107,9 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
             }
         }
 
-        String json = "{\\"type\\":\\"catalog.result\\",\\"category\\":" + quote(categoryName)
-                + ",\\"id\\":" + quote(id) + ",\\"accepted\\":" + result.accepted()
-                + ",\\"message\\":" + quote(result.message()) + "}";
+        String json = "{\"type\":\"catalog.result\",\"category\":" + quote(categoryName)
+                + ",\"id\":" + quote(id) + ",\"accepted\":" + result.accepted()
+                + ",\"message\":" + quote(result.message()) + "}";
         sendMinecraftString(player, json);
     }
 
