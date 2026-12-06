@@ -9,4 +9,10 @@
 
 ## 0.1.1
 - Added the server-to-client menu-open plugin message channel.
-- `/aetherium` and permission-checked `/arquitecto` now send distinct open requests.
+- `/aetherium` and permission-checked `/arquitecto` send distinct open requests.
+
+## 0.2.0
+- Added the bidirectional `aetherium:data` plugin-message channel.
+- Added server-owned YAML catalog loading for races, classes and skills.
+- Added bounded UTF-8 JSON catalog responses; empty catalogs remain empty instead of fabricating data.
+- Documented profile fields and server-authoritative data rules.
