@@ -35,8 +35,12 @@
 - Paper sends at most four entries per page to stay below the custom-payload size limit.
 - Client requests the next page until `done=true`.
 - Client → Paper: `catalog.select:<category>:<id>`.
-- Paper → client: JSON `catalog.result` with `accepted=false` and a user-facing message.
-- A selection request is currently a validation handshake only. It does not yet apply a race/class/skill in the gameplay systems.
+- Paper → client: JSON `catalog.result` with the provider's `accepted` value and a user-facing message.
+- CONTROLGUI looks up registered Bukkit services implementing `com.aetherium.controlgui.api.AetheriumProgressionProvider`.
+- Providers declare the categories they own and must validate requirements and persist the selection before returning `SelectionResult.accepted(...)`.
+- Missing providers, unknown catalogue IDs and provider exceptions are rejected. CONTROLGUI never reports success merely because an ID exists in YAML.
+- Progression plugins compile against the CONTROLGUI plugin API and register their provider through Bukkit's ServicesManager. Providers should use `ServicePriority` deliberately if multiple implementations support the same category.
+- The provider SPI is the integration contract; the existing Core API / Skill-Forge modules still need concrete provider implementations before gameplay selections can be applied.
 
 ## Catalogue data
 - Paper reads `plugins/AetheriumControlGUI/catalog.yml`.
