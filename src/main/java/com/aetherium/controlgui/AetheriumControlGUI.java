@@ -73,6 +73,12 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
             } else if (request.startsWith("catalog.select:")) {
                 String[] parts = request.split(":", 3);
                 if (parts.length == 3) sendSelectionResult(player, parts[1], parts[2]);
+            } else if (request.startsWith("skillbar.cast:")) {
+                String slot = request.substring("skillbar.cast:".length());
+                Plugin skillForge = getServer().getPluginManager().getPlugin("AetheriumSkillForge");
+                if (slot.matches("[1-8]") && skillForge != null && skillForge.isEnabled()) {
+                    getServer().dispatchCommand(player, "skillbar cast " + slot);
+                }
             }
         } catch (RuntimeException exception) {
             getLogger().warning("Rejected malformed catalogue payload from " + player.getName());
