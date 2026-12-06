@@ -55,9 +55,12 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         try {
             String request = decodeMinecraftString(message);
             if ("catalog.request".equals(request)) {
-                byte[] response = buildCatalogJson().getBytes(StandardCharsets.UTF_8);
-                if (response.length <= 30000) sendMinecraftString(player, new String(response, StandardCharsets.UTF_8));
-                else getLogger().warning("Catalogue response exceeded the 30 KiB transport limit.");
+                for (String category : List.of("races", "classes", "skills")) sendCatalogPage(player, category, 0);
+            } else if (request.startsWith("catalog.request:")) {
+                String[] parts = request.split(":", 3);
+                if (parts.length == 3 && List.of("races", "classes", "skills").contains(parts[1])) {
+                    sendCatalogPage(player, parts[1], Integer.parseInt(parts[2]));
+                }
             } else if (request.startsWith("catalog.select:")) {
                 String[] parts = request.split(":", 3);
                 if (parts.length == 3) sendSelectionResult(player, parts[1], parts[2]);
@@ -79,52 +82,48 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         sendMinecraftString(player, json);
     }
 
-    private String buildCatalogJson() {
-        StringBuilder json = new StringBuilder(1024);
-        json.append("{\"type\":\"catalog.data\",\"version\":1,\"categories\":{");
-        appendCategory(json, "races");
-        json.append(',');
-        appendCategory(json, "classes");
-        json.append(',');
-        appendCategory(json, "skills");
-        json.append("}}");
-        return json.toString();
+    private void sendCatalogPage(Player player, String category, int offset) {
+        if (offset < 0 || offset > 10000) return;
+        ConfigurationSection section = catalog == null ? null : catalog.getConfigurationSection("catalog." + category);
+        List<String> ids = section == null ? new ArrayList<>() : new ArrayList<>(section.getKeys(false));
+        ids.sort(String::compareToIgnoreCase);
+        int pageSize = 4;
+        int start = Math.min(offset, ids.size());
+        int end = Math.min(ids.size(), start + pageSize);
+        StringBuilder json = new StringBuilder(4096);
+        json.append("{\"type\":\"catalog.page\",\"category\":").append(quote(category))
+                .append(",\"offset\":").append(start).append(",\"total\":").append(ids.size())
+                .append(",\"done\":").append(end >= ids.size()).append(",\"items\":[");
+        for (int i = start; i < end; i++) {
+            ConfigurationSection entry = section.getConfigurationSection(ids.get(i));
+            if (entry == null) continue;
+            if (i > start) json.append(',');
+            appendCatalogEntry(json, ids.get(i), entry);
+        }
+        json.append("]}");
+        sendMinecraftString(player, json.toString());
     }
 
-    private void appendCategory(StringBuilder json, String category) {
-        json.append('"').append(category).append("\":[");
-        ConfigurationSection section = catalog == null ? null : catalog.getConfigurationSection("catalog." + category);
-        if (section != null) {
-            List<String> ids = new ArrayList<>(section.getKeys(false));
-            ids.sort(String::compareToIgnoreCase);
-            boolean first = true;
-            for (String id : ids) {
-                ConfigurationSection entry = section.getConfigurationSection(id);
-                if (entry == null) continue;
-                if (!first) json.append(',');
-                first = false;
-                json.append('{')
-                    .append("\"id\":").append(quote(id)).append(',')
-                    .append("\"name\":").append(quote(entry.getString("name", id))).append(',')
-                    .append("\"description\":").append(quote(entry.getString("description", ""))).append(',')
-                    .append("\"lore\":").append(quote(entry.getString("lore", ""))).append(',')
-                    .append("\"image\":").append(quote(entry.getString("image", ""))).append(',')
-                    .append("\"attributes\":");
-                appendStringMap(json, entry.getConfigurationSection("attributes"));
-                json.append(",\"advantages\":");
-                appendStringList(json, entry.getStringList("advantages"));
-                json.append(",\"disadvantages\":");
-                appendStringList(json, entry.getStringList("disadvantages"));
-                json.append(",\"abilities\":");
-                appendStringList(json, entry.getStringList("abilities"));
-                json.append(",\"requirements\":");
-                appendStringList(json, entry.getStringList("requirements"));
-                json.append(",\"evolutions\":");
-                appendStringList(json, entry.getStringList("evolutions"));
-                json.append('}');
-            }
-        }
-        json.append(']');
+    private void appendCatalogEntry(StringBuilder json, String id, ConfigurationSection entry) {
+        json.append('{')
+            .append("\"id\":").append(quote(id)).append(',')
+            .append("\"name\":").append(quote(entry.getString("name", id))).append(',')
+            .append("\"description\":").append(quote(entry.getString("description", ""))).append(',')
+            .append("\"lore\":").append(quote(entry.getString("lore", ""))).append(',')
+            .append("\"image\":").append(quote(entry.getString("image", ""))).append(',')
+            .append("\"attributes\":");
+        appendStringMap(json, entry.getConfigurationSection("attributes"));
+        json.append(",\"advantages\":");
+        appendStringList(json, entry.getStringList("advantages"));
+        json.append(",\"disadvantages\":");
+        appendStringList(json, entry.getStringList("disadvantages"));
+        json.append(",\"abilities\":");
+        appendStringList(json, entry.getStringList("abilities"));
+        json.append(",\"requirements\":");
+        appendStringList(json, entry.getStringList("requirements"));
+        json.append(",\"evolutions\":");
+        appendStringList(json, entry.getStringList("evolutions"));
+        json.append('}');
     }
 
     private void appendStringMap(StringBuilder json, ConfigurationSection section) {
