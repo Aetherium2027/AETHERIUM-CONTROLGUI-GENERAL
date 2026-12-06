@@ -1,3 +1,8 @@
+## 0.3.5
+- Routes the skills catalog selection to Skill-Forge's public loadout service.
+- Successful selections are persisted in the first free one of eight slots; full, duplicate, incompatible, or failed writes are rejected.
+- Keeps race/class selections connected to Core API.
+
 ## 0.3.4
 - Requires Core API 1.2.1+ before accepting race/class selections, ensuring disk-persistence failure cannot be reported as success.
 - Keeps selection fail-closed when Core API is missing, too old, or its service cannot be resolved.
