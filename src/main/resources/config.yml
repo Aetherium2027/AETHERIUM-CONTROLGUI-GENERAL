@@ -1,0 +1,5 @@
+protocol-version: 1
+security:
+  validate-permissions-server-side: true
+  max-action-payload-bytes: 8192
+  rate-limit-per-second: 8

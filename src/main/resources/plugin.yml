@@ -1,0 +1,18 @@
+name: AetheriumControlGUI
+version: '${version}'
+main: com.aetherium.controlgui.AetheriumControlGUI
+api-version: '1.21'
+authors: [Aetherium2027]
+description: Administrative command foundation for the AETHERIUM UI ecosystem.
+commands:
+  aetherium:
+    description: Opens the AETHERIUM player interface (client integration required).
+    usage: /aetherium
+  arquitecto:
+    description: Opens the AETHERIUM Architect interface (client integration required).
+    usage: /arquitecto
+    permission: aetherium.architect
+permissions:
+  aetherium.architect:
+    description: Access to the Architect command.
+    default: op
