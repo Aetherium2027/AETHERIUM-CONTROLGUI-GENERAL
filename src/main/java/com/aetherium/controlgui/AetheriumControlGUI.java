@@ -7,6 +7,8 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.RegisteredServiceProvider;
+import com.aetherium.controlgui.api.AetheriumProgressionProvider;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
 import java.io.ByteArrayOutputStream;
@@ -70,15 +72,44 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         }
     }
 
-    private void sendSelectionResult(Player player, String category, String id) {
-        if (!List.of("races", "classes", "skills").contains(category)) return;
-        ConfigurationSection entries = catalog == null ? null : catalog.getConfigurationSection("catalog." + category);
+    private void sendSelectionResult(Player player, String categoryName, String id) {
+        AetheriumProgressionProvider.Category category =
+                AetheriumProgressionProvider.Category.fromWireName(categoryName);
+        if (category == null || id == null || !id.matches("[a-zA-Z0-9._-]{1,64}")) return;
+
+        ConfigurationSection entries = catalog == null
+                ? null : catalog.getConfigurationSection("catalog." + categoryName);
         boolean exists = entries != null && entries.isConfigurationSection(id);
-        String message = exists
-                ? "Ficha recibida. La elección de juego todavía requiere conectar el módulo de progresión."
-                : "La opción no existe en el catálogo del servidor.";
-        String json = "{\"type\":\"catalog.result\",\"category\":" + quote(category)
-                + ",\"id\":" + quote(id) + ",\"accepted\":false,\"message\":" + quote(message) + "}";
+        AetheriumProgressionProvider.SelectionResult result =
+                AetheriumProgressionProvider.SelectionResult.rejected(
+                        "La opción no existe en el catálogo del servidor.");
+
+        if (exists) {
+            RegisteredServiceProvider<AetheriumProgressionProvider> registration =
+                    getServer().getServicesManager().getRegistration(AetheriumProgressionProvider.class);
+            AetheriumProgressionProvider provider = registration == null ? null : registration.getProvider();
+            if (provider == null || !provider.supports(category)) {
+                result = AetheriumProgressionProvider.SelectionResult.rejected(
+                        "El sistema de progresión de esta categoría todavía no está conectado.");
+            } else {
+                try {
+                    result = provider.select(player, category, id);
+                    if (result == null) {
+                        result = AetheriumProgressionProvider.SelectionResult.rejected(
+                                "El módulo de progresión no devolvió un resultado válido.");
+                    }
+                } catch (Exception exception) {
+                    getLogger().severe("Progression provider failed for " + categoryName + "/" + id
+                            + " and player " + player.getName() + ": " + exception.getMessage());
+                    result = AetheriumProgressionProvider.SelectionResult.rejected(
+                            "No se pudo guardar la elección. No se aplicaron cambios.");
+                }
+            }
+        }
+
+        String json = "{\\"type\\":\\"catalog.result\\",\\"category\\":" + quote(categoryName)
+                + ",\\"id\\":" + quote(id) + ",\\"accepted\\":" + result.accepted()
+                + ",\\"message\\":" + quote(result.message()) + "}";
         sendMinecraftString(player, json);
     }
 
