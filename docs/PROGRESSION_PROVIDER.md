@@ -23,16 +23,16 @@ The provider implementation must:
 4. Persist the result using that module's persistence layer before returning.
 5. Return `SelectionResult.accepted(message)` only after the operation and persistence succeed. Return `rejected(message)` for every failure.
 
-## Built-in Core API provider (0.3.3)
+## Built-in Core API provider (0.3.4)
 
 CONTROLGUI registers `CoreCharacterProgressionProvider` as a Bukkit service. It connects:
 
 - `races` → Core API character field `race`
 - `classes` → Core API character field `class`
 
-The provider locates the `AetheriumApi` service exposed by `AetheriumCoreAPI` and calls `characterField(UUID, field)` and `setCharacterField(UUID, field, value)`. This is intentionally reflective so CONTROLGUI can still load when Core API is not installed. `AetheriumCoreAPI` is declared as a soft dependency.
+The provider requires Core API 1.2.1 or newer, locates the `AetheriumApi` service exposed by `AetheriumCoreAPI` and calls `characterField(UUID, field)` and `setCharacterField(UUID, field, value)`. This is intentionally reflective so CONTROLGUI can still load when Core API is not installed. `AetheriumCoreAPI` is declared as a soft dependency.
 
-The first choice is accepted only when Core API confirms the field was saved. Changing an existing choice requires `aetherium.character.reselect`. Core API itself validates the allowed race/class IDs and persists the character record.
+The first choice is accepted only when Core API 1.2.1+ confirms the field was saved through its atomic file-write path. Changing an existing choice requires `aetherium.character.reselect`. Core API itself validates the allowed race/class IDs and persists the character record.
 
 ## Skill selection
 
