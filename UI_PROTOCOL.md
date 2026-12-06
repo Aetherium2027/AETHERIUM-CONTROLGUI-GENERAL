@@ -28,7 +28,17 @@
 - `menu.result`: resultado validado por el servidor.
 - `profile.request` / `profile.data`: solicitar y recibir ficha de raza, clase o habilidad.
 
+## Canal Paper → Fabric implementado en 0.1.1
+- Canal: `aetherium:ui`.
+- Payload: un byte de acción.
+- `1`: abrir `aetherium:player/main`.
+- `2`: abrir `aetherium:architect/main`.
+- CONTROLGUI registra el canal saliente y solo envía la acción 2 después de validar `aetherium.architect`.
+- GUI-MOD registra el tipo de payload S2C y enruta la solicitud en el hilo del cliente.
+- El canal solo solicita abrir una pantalla; nunca concede permisos ni ejecuta acciones de juego.
+
 ## UI inicial 0.1.0
 - IMAGENES: pantalla de ancho y alto completos, navegación lateral, panel principal, panel de perfil, catálogos de razas/clases/habilidades, selección visual y atajo A+E.
 - PACK: primitivas reutilizables para paneles y botones personalizados.
-- CONTROLGUI-GENERAL: comandos y permisos iniciales; la apertura remota servidor-cliente queda pendiente de implementar con el canal de red compartido.
+- CONTROLGUI-GENERAL: comandos, permisos y canal de apertura remota `aetherium:ui`.
+- GUI-MOD: registro de pantallas, navegación de respaldo, atajo A+E y receptor del canal Paper → Fabric.
