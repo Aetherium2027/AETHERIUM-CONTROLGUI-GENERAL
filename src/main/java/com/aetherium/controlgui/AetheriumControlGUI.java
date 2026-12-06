@@ -7,7 +7,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.plugin.RegisteredServiceProvider;
 import com.aetherium.controlgui.api.AetheriumProgressionProvider;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
@@ -85,10 +84,11 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
                         "La opción no existe en el catálogo del servidor.");
 
         if (exists) {
-            RegisteredServiceProvider<AetheriumProgressionProvider> registration =
-                    getServer().getServicesManager().getRegistration(AetheriumProgressionProvider.class);
-            AetheriumProgressionProvider provider = registration == null ? null : registration.getProvider();
-            if (provider == null || !provider.supports(category)) {
+            AetheriumProgressionProvider provider = getServer().getServicesManager()
+                    .loadAll(AetheriumProgressionProvider.class).stream()
+                    .filter(candidate -> candidate.supports(category))
+                    .findFirst().orElse(null);
+            if (provider == null) {
                 result = AetheriumProgressionProvider.SelectionResult.rejected(
                         "El sistema de progresión de esta categoría todavía no está conectado.");
             } else {
