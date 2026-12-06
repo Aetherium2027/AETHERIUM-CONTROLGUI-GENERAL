@@ -21,7 +21,35 @@ public final class CoreCharacterProgressionProvider implements AetheriumProgress
 
     @Override
     public boolean supports(Category category) {
-        return category == Category.RACE || category == Category.CLASS;
+        return category == Category.RACE || category == Category.CLASS || category == Category.SKILL;
+    }
+
+    private SelectionResult equipSkill(Player player, String entryId) {
+        Plugin skillForge = plugin.getServer().getPluginManager().getPlugin("AetheriumSkillForge");
+        if (skillForge == null || !skillForge.isEnabled()) {
+            return SelectionResult.rejected("Skill-Forge no está activo; no se equipó ninguna habilidad.");
+        }
+        try {
+            Class<?> apiType = skillForge.getClass().getClassLoader()
+                    .loadClass("com.aetherium.skills.api.AetheriumSkillLoadoutApi");
+            RegisteredServiceProvider<?> registration =
+                    plugin.getServer().getServicesManager().getRegistration(apiType);
+            if (registration == null) {
+                return SelectionResult.rejected("Skill-Forge no publicó su servicio de barra de habilidades.");
+            }
+            Object api = registration.getProvider();
+            Object result = apiType.getMethod("equipFirstAvailable", Player.class, String.class)
+                    .invoke(api, player, entryId);
+            if (result == null) {
+                return SelectionResult.rejected("Skill-Forge no devolvió una confirmación válida.");
+            }
+            boolean accepted = Boolean.TRUE.equals(result.getClass().getMethod("accepted").invoke(result));
+            String message = String.valueOf(result.getClass().getMethod("message").invoke(result));
+            return accepted ? SelectionResult.accepted(message) : SelectionResult.rejected(message);
+        } catch (ReflectiveOperationException | LinkageError exception) {
+            plugin.getLogger().severe("Skill-Forge loadout bridge failed: " + exception.getMessage());
+            return SelectionResult.rejected("No se pudo comunicar con Skill-Forge. No se equipó la habilidad.");
+        }
     }
 
     private boolean isAtLeast121(String version) {
@@ -39,7 +67,10 @@ public final class CoreCharacterProgressionProvider implements AetheriumProgress
     @Override
     public SelectionResult select(Player player, Category category, String entryId) {
         if (!supports(category)) {
-            return SelectionResult.rejected("Esta categoría no pertenece al sistema de personajes.");
+            return SelectionResult.rejected("Esta categoría no pertenece a un sistema de progresión conectado.");
+        }
+        if (category == Category.SKILL) {
+            return equipSkill(player, entryId);
         }
         if (!plugin.getServer().isPrimaryThread()) {
             return SelectionResult.rejected("La elección debe procesarse en el hilo principal del servidor.");
