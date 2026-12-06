@@ -55,8 +55,8 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         String request = new String(message, StandardCharsets.UTF_8);
         if ("catalog.request".equals(request)) {
             byte[] response = buildCatalogJson().getBytes(StandardCharsets.UTF_8);
-            if (response.length <= 1048576) player.sendPluginMessage(this, DATA_CHANNEL, response);
-            else getLogger().warning("Catalog response exceeded 1 MiB; response was not sent.");
+            if (response.length <= 30000) player.sendPluginMessage(this, DATA_CHANNEL, response);
+            else getLogger().warning("Catalog response exceeded the 30 KiB transport limit; response was not sent.");
         }
     }
 
