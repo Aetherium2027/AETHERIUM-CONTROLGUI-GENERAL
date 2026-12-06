@@ -1,5 +1,9 @@
  # Changelog
 
+## 0.3.8
+- Devuelve errores de enrutamiento de habilidades al cliente si el espacio es inválido, Skill-Forge falta o el comando no pudo despacharse.
+- No confirma éxitos: Skill-Forge sigue siendo responsable de los mensajes y validaciones del lanzamiento.
+
 ## 0.3.7
 - Sincroniza la versión del plugin con la integración de cast de Skill-Forge.
 - Documenta el mensaje `skillbar.cast:<1-8>` y mantiene el comando original de Skill-Forge como ruta de validación.
