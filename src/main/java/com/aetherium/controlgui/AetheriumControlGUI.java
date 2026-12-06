@@ -9,14 +9,14 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.TreeMap;
 
-/** Server-side command, permission and catalog-data authority. */
+/** Server-side command, permission and catalogue-data authority. */
 public final class AetheriumControlGUI extends JavaPlugin implements PluginMessageListener {
     public static final String UI_CHANNEL = "aetherium:ui";
     public static final String DATA_CHANNEL = "aetherium:data";
@@ -30,7 +30,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         getServer().getMessenger().registerIncomingPluginChannel(this, DATA_CHANNEL, this);
         getServer().getMessenger().registerOutgoingPluginChannel(this, DATA_CHANNEL);
         loadCatalog();
-        getLogger().info("AETHERIUM Control GUI 0.2.0 enabled; UI and catalog channels registered.");
+        getLogger().info("AETHERIUM Control GUI 0.3.0 enabled; UI and catalogue channels registered.");
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
 
     private void loadCatalog() {
         if (!getDataFolder().exists() && !getDataFolder().mkdirs()) {
-            getLogger().warning("Could not create plugin data folder; catalog will be empty.");
+            getLogger().warning("Could not create plugin data folder; catalogue will be empty.");
         }
         File file = new File(getDataFolder(), "catalog.yml");
         if (!file.exists()) saveResource("catalog.yml", false);
@@ -51,13 +51,32 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
 
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] message) {
-        if (!DATA_CHANNEL.equals(channel) || message.length > 8192) return;
-        String request = new String(message, StandardCharsets.UTF_8);
-        if ("catalog.request".equals(request)) {
-            byte[] response = buildCatalogJson().getBytes(StandardCharsets.UTF_8);
-            if (response.length <= 30000) player.sendPluginMessage(this, DATA_CHANNEL, response);
-            else getLogger().warning("Catalog response exceeded the 30 KiB transport limit; response was not sent.");
+        if (!DATA_CHANNEL.equals(channel) || message.length == 0 || message.length > 8192) return;
+        try {
+            String request = decodeMinecraftString(message);
+            if ("catalog.request".equals(request)) {
+                byte[] response = buildCatalogJson().getBytes(StandardCharsets.UTF_8);
+                if (response.length <= 30000) sendMinecraftString(player, new String(response, StandardCharsets.UTF_8));
+                else getLogger().warning("Catalogue response exceeded the 30 KiB transport limit.");
+            } else if (request.startsWith("catalog.select:")) {
+                String[] parts = request.split(":", 3);
+                if (parts.length == 3) sendSelectionResult(player, parts[1], parts[2]);
+            }
+        } catch (RuntimeException exception) {
+            getLogger().warning("Rejected malformed catalogue payload from " + player.getName());
         }
+    }
+
+    private void sendSelectionResult(Player player, String category, String id) {
+        if (!List.of("races", "classes", "skills").contains(category)) return;
+        ConfigurationSection entries = catalog == null ? null : catalog.getConfigurationSection("catalog." + category);
+        boolean exists = entries != null && entries.isConfigurationSection(id);
+        String message = exists
+                ? "Ficha recibida. La elección de juego todavía requiere conectar el módulo de progresión."
+                : "La opción no existe en el catálogo del servidor.";
+        String json = "{\"type\":\"catalog.result\",\"category\":" + quote(category)
+                + ",\"id\":" + quote(id) + ",\"accepted\":false,\"message\":" + quote(message) + "}";
+        sendMinecraftString(player, json);
     }
 
     private String buildCatalogJson() {
@@ -130,7 +149,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         json.append(']');
     }
 
-    private String quote(String value) {
+    private static String quote(String value) {
         StringBuilder out = new StringBuilder("\"");
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
@@ -147,6 +166,43 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
             }
         }
         return out.append('"').toString();
+    }
+
+    private static String decodeMinecraftString(byte[] data) {
+        int[] cursor = {0};
+        int length = readVarInt(data, cursor);
+        if (length < 0 || length > 32760 || cursor[0] + length != data.length) {
+            throw new IllegalArgumentException("Invalid string payload length");
+        }
+        return new String(data, cursor[0], length, StandardCharsets.UTF_8);
+    }
+
+    private void sendMinecraftString(Player player, String value) {
+        byte[] body = value.getBytes(StandardCharsets.UTF_8);
+        if (body.length > 30000) return;
+        ByteArrayOutputStream packet = new ByteArrayOutputStream(body.length + 5);
+        writeVarInt(packet, body.length);
+        packet.writeBytes(body);
+        player.sendPluginMessage(this, DATA_CHANNEL, packet.toByteArray());
+    }
+
+    private static int readVarInt(byte[] data, int[] cursor) {
+        int result = 0, shift = 0, value;
+        do {
+            if (cursor[0] >= data.length || shift > 28) throw new IllegalArgumentException("Invalid VarInt");
+            value = data[cursor[0]++] & 0xff;
+            result |= (value & 0x7f) << shift;
+            shift += 7;
+        } while ((value & 0x80) != 0);
+        return result;
+    }
+
+    private static void writeVarInt(ByteArrayOutputStream out, int value) {
+        while ((value & 0xffffff80) != 0) {
+            out.write((value & 0x7f) | 0x80);
+            value >>>= 7;
+        }
+        out.write(value & 0x7f);
     }
 
     @Override
