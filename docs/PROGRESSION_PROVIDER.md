@@ -58,3 +58,8 @@ CONTROLGUI discovers registered providers and routes each category to a provider
 ## Skill-Forge loadout provider (0.3.5)
 
 The built-in provider also supports `SKILL`. It resolves the public `AetheriumSkillLoadoutApi` service from `AetheriumSkillForge` and calls `equipFirstAvailable(player, entryId)`. Skill-Forge validates the active catalog, class/evolution access and persistent write, then equips the selection in the first free slot (1–8). A duplicate, incompatible skill, full bar, missing service or failed save returns a rejected `catalog.result`. CONTROLGUI never treats a request as successful before Skill-Forge confirms persistence.
+
+
+## Client skill hotkeys (0.3.6)
+
+The client may send `skillbar.cast:<slot>` over the existing `aetherium:data` channel, where slot is exactly one digit from 1 to 8. CONTROLGUI routes it to `/skillbar cast <slot>` only while Skill-Forge is enabled. Skill-Forge then revalidates the saved slot and executes the original server-side command; client messages cannot supply a skill ID or bypass costs, cooldowns, class checks or target protections.
