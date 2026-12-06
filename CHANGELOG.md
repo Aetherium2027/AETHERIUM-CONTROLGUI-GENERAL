@@ -1,3 +1,8 @@
+## 0.3.2
+- Added the public `AetheriumProgressionProvider` service interface for race, class and skill systems.
+- Selection requests now call the registered server-side provider and return accepted only when that provider confirms success.
+- Missing providers, invalid IDs and provider errors are rejected without claiming that gameplay progress changed.
+
 # Changelog
 
 ## 0.3.1
