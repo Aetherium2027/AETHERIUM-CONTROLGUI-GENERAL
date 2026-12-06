@@ -1,44 +1,45 @@
-# AETHERIUM UI Protocol v1
+# AETHERIUM UI Protocol v2
 
-## Responsabilidades
-- CONTROLGUI-GENERAL (Paper): autoridad del servidor. Valida permisos, desbloqueos, requisitos, datos y acciones.
-- IMAGENES (Fabric client): navegación, pantallas completas, botones, fichas y presentación.
-- PACK (Fabric client): primitivas de dibujo, temas, escalado y adaptadores visuales.
+## Roles
+- CONTROLGUI-GENERAL (Paper): authoritative catalog, permissions, unlocks, requirements and game actions.
+- IMAGENES (Fabric client): full-screen navigation, interactive catalog cards and profile presentation.
+- PACK (Fabric client): reusable visual primitives and themes.
+- GUI-MOD (Fabric client): screen routing and the Paper-to-client open-menu bridge.
 
-## Reglas obligatorias
-1. El cliente nunca decide permisos, precios, niveles, estadísticas ni desbloqueos.
-2. Toda acción de juego debe validarse en el servidor antes de ejecutarse.
-3. Los menús son pantallas gráficas propias, no inventarios de casillas.
-4. Si falta un recurso visual o falla un adaptador, la interfaz debe conservar navegación y permitir volver/cerrar.
-5. Los datos de ficha que afecten al juego deben venir del servidor; el cliente solo puede mostrar contenido decorativo local.
+## Security
+1. Client never decides permissions, prices, levels, stats or unlock state.
+2. A client request is only a request. The Paper plugin must validate every game-changing action.
+3. Missing catalog data stays empty; the client must not invent sample races, classes, skills or statistics.
+4. UI artwork is presentation only and never grants an ability or unlock.
+5. Menus remain custom graphical screens, not vanilla inventory-slot menus.
 
-## IDs estables
+## Stable screen IDs
 - `aetherium:player/main`
 - `aetherium:player/races`
 - `aetherium:player/classes`
 - `aetherium:player/skills`
+- `aetherium:profile/race/<id>`
+- `aetherium:profile/class/<id>`
+- `aetherium:profile/skill/<id>`
 - `aetherium:architect/main`
-- `aetherium:profile/race/elf`
-- `aetherium:profile/class/swordsman`
 
-## Mensajes lógicos previstos
-- `menu.open`: abrir una pantalla por ID.
-- `menu.data`: enviar título, secciones, opciones y estado visual.
-- `menu.action`: solicitud de acción del cliente.
-- `menu.result`: resultado validado por el servidor.
-- `profile.request` / `profile.data`: solicitar y recibir ficha de raza, clase o habilidad.
+## Channels
+### `aetherium:ui` (Paper → Fabric, implemented)
+- one byte: `1` opens player main; `2` opens Architect main.
+- The server checks `aetherium.architect` before sending action 2.
 
-## Canal Paper → Fabric implementado en 0.1.1
-- Canal: `aetherium:ui`.
-- Payload: un byte de acción.
-- `1`: abrir `aetherium:player/main`.
-- `2`: abrir `aetherium:architect/main`.
-- CONTROLGUI registra el canal saliente y solo envía la acción 2 después de validar `aetherium.architect`.
-- GUI-MOD registra el tipo de payload S2C y enruta la solicitud en el hilo del cliente.
-- El canal solo solicita abrir una pantalla; nunca concede permisos ni ejecuta acciones de juego.
+### `aetherium:data` (catalog request/response)
+- Client → Paper UTF-8 message: `catalog.request`.
+- Paper → Client UTF-8 JSON: `{"type":"catalog.data","version":1,"categories":{"races":[],"classes":[],"skills":[]}}`.
+- Profile fields: `id`, `name`, `description`, `lore`, `image`, `attributes`, `advantages`, `disadvantages`, `abilities`, `requirements`, `evolutions`.
+- Paper loads data from `plugins/AetheriumControlGUI/catalog.yml`.
+- Empty categories are intentional until actual race/class/skill systems register or configure their data.
+- The server is the source of truth. A client selection does not unlock or equip anything.
 
-## UI inicial 0.1.0
-- IMAGENES: pantalla de ancho y alto completos, navegación lateral, panel principal, panel de perfil, catálogos de razas/clases/habilidades, selección visual y atajo A+E.
-- PACK: primitivas reutilizables para paneles y botones personalizados.
-- CONTROLGUI-GENERAL: comandos, permisos y canal de apertura remota `aetherium:ui`.
-- GUI-MOD: registro de pantallas, navegación de respaldo, atajo A+E y receptor del canal Paper → Fabric.
+## Catalog YAML
+Use `catalog.races.<id>`, `catalog.classes.<id>`, and `catalog.skills.<id>`. Each entry can provide display fields and lists. The `image` value is a resource identifier such as `aetherium:profiles/races/elf.png`; only use a path that exists in the installed client assets.
+
+## Art visibility
+- Legacy menu backgrounds imported from the previous IMAGENES project retain their source dimensions and style manifests.
+- The existing style manifests specify opacity 255/255 (100%).
+- Profile art must render at alpha 0xF2–0xFF (95–100%); do not fade the character artwork. Transparent pixels are allowed only outside the subject silhouette.
