@@ -4,6 +4,7 @@ main: com.aetherium.controlgui.AetheriumControlGUI
 api-version: '1.21'
 authors: [Aetherium2027]
 description: Administrative command foundation for the AETHERIUM UI ecosystem.
+softdepend: [AetheriumCoreAPI]
 commands:
   aetherium:
     description: Opens the AETHERIUM player interface (client integration required).
