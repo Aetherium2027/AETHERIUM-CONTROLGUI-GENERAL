@@ -36,7 +36,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         characterProgressionProvider = new CoreCharacterProgressionProvider(this);
         getServer().getServicesManager().register(AetheriumProgressionProvider.class,
                 characterProgressionProvider, this, org.bukkit.plugin.ServicePriority.Normal);
-        getLogger().info("AETHERIUM Control GUI 0.3.6 enabled; UI and catalogue channels registered.");
+        getLogger().info("AETHERIUM Control GUI 0.3.7 enabled; UI and catalogue channels registered.");
     }
 
     @Override
