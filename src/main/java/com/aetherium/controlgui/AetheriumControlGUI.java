@@ -24,6 +24,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
     private static final byte OPEN_PLAYER = 1;
     private static final byte OPEN_ARCHITECT = 2;
     private YamlConfiguration catalog;
+    private CoreCharacterProgressionProvider characterProgressionProvider;
 
     @Override
     public void onEnable() {
@@ -31,11 +32,18 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         getServer().getMessenger().registerIncomingPluginChannel(this, DATA_CHANNEL, this);
         getServer().getMessenger().registerOutgoingPluginChannel(this, DATA_CHANNEL);
         loadCatalog();
+        characterProgressionProvider = new CoreCharacterProgressionProvider(this);
+        getServer().getServicesManager().register(AetheriumProgressionProvider.class,
+                characterProgressionProvider, this, org.bukkit.plugin.ServicePriority.Normal);
         getLogger().info("AETHERIUM Control GUI 0.3.2 enabled; UI and catalogue channels registered.");
     }
 
     @Override
     public void onDisable() {
+        if (characterProgressionProvider != null) {
+            getServer().getServicesManager().unregister(AetheriumProgressionProvider.class, characterProgressionProvider);
+            characterProgressionProvider = null;
+        }
         getServer().getMessenger().unregisterOutgoingPluginChannel(this, UI_CHANNEL);
         getServer().getMessenger().unregisterIncomingPluginChannel(this, DATA_CHANNEL);
         getServer().getMessenger().unregisterOutgoingPluginChannel(this, DATA_CHANNEL);
