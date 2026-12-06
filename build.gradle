@@ -1,1 +1,21 @@
-plugins {\n    id 'java'\n}\n\ngroup = 'com.aetherium'\nversion = '0.1.0'\n\njava {\n    toolchain { languageVersion = JavaLanguageVersion.of(21) }\n}\n\nrepositories { mavenCentral(); maven { url = 'https://repo.papermc.io/repository/maven-public/' } }\n\ndependencies {\n    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'\n}\n\nprocessResources {\n    filteringCharset = 'UTF-8'\n    filesMatching('plugin.yml') { expand(version: project.version) }\n}\n
+plugins {
+    id 'java'
+}
+
+group = 'com.aetherium'
+version = '0.1.0'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories { mavenCentral(); maven { url = 'https://repo.papermc.io/repository/maven-public/' } }
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') { expand(version: project.version) }
+}
