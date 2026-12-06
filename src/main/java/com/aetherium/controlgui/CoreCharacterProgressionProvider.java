@@ -24,6 +24,18 @@ public final class CoreCharacterProgressionProvider implements AetheriumProgress
         return category == Category.RACE || category == Category.CLASS;
     }
 
+    private boolean isAtLeast121(String version) {
+        try {
+            String[] parts = version.split("\\.");
+            int major = Integer.parseInt(parts[0]);
+            int minor = Integer.parseInt(parts[1]);
+            int patch = Integer.parseInt(parts[2]);
+            return major > 1 || (major == 1 && (minor > 2 || (minor == 2 && patch >= 1)));
+        } catch (RuntimeException exception) {
+            return false;
+        }
+    }
+
     @Override
     public SelectionResult select(Player player, Category category, String entryId) {
         if (!supports(category)) {
@@ -40,6 +52,10 @@ public final class CoreCharacterProgressionProvider implements AetheriumProgress
 
         try {
             Class<?> apiType = core.getClass().getClassLoader().loadClass("com.aetherium.core.AetheriumApi");
+            String apiVersion = String.valueOf(apiType.getField("VERSION").get(null));
+            if (!isAtLeast121(apiVersion)) {
+                return SelectionResult.rejected("Actualiza Aetherium Core API a la versión 1.2.1 o superior para guardar elecciones de forma segura.");
+            }
             RegisteredServiceProvider<?> registration =
                     plugin.getServer().getServicesManager().getRegistration(apiType);
             if (registration == null) {
