@@ -36,7 +36,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         characterProgressionProvider = new CoreCharacterProgressionProvider(this);
         getServer().getServicesManager().register(AetheriumProgressionProvider.class,
                 characterProgressionProvider, this, org.bukkit.plugin.ServicePriority.Normal);
-        getLogger().info("AETHERIUM Control GUI 0.3.7 enabled; UI and catalogue channels registered.");
+        getLogger().info("AETHERIUM Control GUI 0.3.8 enabled; UI and catalogue channels registered.");
     }
 
     @Override
@@ -76,14 +76,26 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
                 if (parts.length == 3) sendSelectionResult(player, parts[1], parts[2]);
             } else if (request.startsWith("skillbar.cast:")) {
                 String slot = request.substring("skillbar.cast:".length());
-                Plugin skillForge = getServer().getPluginManager().getPlugin("AetheriumSkillForge");
-                if (slot.matches("[1-8]") && skillForge != null && skillForge.isEnabled()) {
-                    getServer().dispatchCommand(player, "skillbar cast " + slot);
+                if (!slot.matches("[1-8]")) {
+                    sendSkillbarError(player, "Espacio de habilidad inválido. Usa un número del 1 al 8.");
+                    return;
                 }
+                Plugin skillForge = getServer().getPluginManager().getPlugin("AetheriumSkillForge");
+                if (skillForge == null || !skillForge.isEnabled()) {
+                    sendSkillbarError(player, "Skill-Forge no está activo; no se lanzó la habilidad.");
+                    return;
+                }
+                boolean dispatched = getServer().dispatchCommand(player, "skillbar cast " + slot);
+                if (!dispatched) sendSkillbarError(player, "No se pudo enrutar la habilidad a Skill-Forge.");
             }
         } catch (RuntimeException exception) {
             getLogger().warning("Rejected malformed catalogue payload from " + player.getName());
         }
+    }
+
+    private void sendSkillbarError(Player player, String message) {
+        String json = "{\"type\":\"skillbar.result\",\"accepted\":false,\"message\":" + quote(message) + "}";
+        sendMinecraftString(player, json);
     }
 
     private void sendSelectionResult(Player player, String categoryName, String id) {
