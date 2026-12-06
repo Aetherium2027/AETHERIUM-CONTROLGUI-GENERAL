@@ -1,3 +1,7 @@
+## 0.3.6
+- Accepts the client message `skillbar.cast:<1-8>` and dispatches the player's matching Skill-Forge slot command.
+- Restricts the message to a single slot digit and only routes it while Skill-Forge is enabled.
+
 ## 0.3.5
 - Routes the skills catalog selection to Skill-Forge's public loadout service.
 - Successful selections are persisted in the first free one of eight slots; full, duplicate, incompatible, or failed writes are rejected.
