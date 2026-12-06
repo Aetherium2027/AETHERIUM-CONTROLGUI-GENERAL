@@ -7,6 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.Plugin;
 import com.aetherium.controlgui.api.AetheriumProgressionProvider;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
@@ -35,7 +36,7 @@ public final class AetheriumControlGUI extends JavaPlugin implements PluginMessa
         characterProgressionProvider = new CoreCharacterProgressionProvider(this);
         getServer().getServicesManager().register(AetheriumProgressionProvider.class,
                 characterProgressionProvider, this, org.bukkit.plugin.ServicePriority.Normal);
-        getLogger().info("AETHERIUM Control GUI 0.3.2 enabled; UI and catalogue channels registered.");
+        getLogger().info("AETHERIUM Control GUI 0.3.6 enabled; UI and catalogue channels registered.");
     }
 
     @Override
