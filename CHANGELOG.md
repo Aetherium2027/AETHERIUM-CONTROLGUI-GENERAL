@@ -1,3 +1,7 @@
+## 0.3.4
+- Requires Core API 1.2.1+ before accepting race/class selections, ensuring disk-persistence failure cannot be reported as success.
+- Keeps selection fail-closed when Core API is missing, too old, or its service cannot be resolved.
+
 ## 0.3.3
 - Registers a built-in provider that saves race and class choices through the Aetherium Core API character service.
 - Enforces first-choice/reselection permission checks on the server and reports success only after Core API confirms persistence.
