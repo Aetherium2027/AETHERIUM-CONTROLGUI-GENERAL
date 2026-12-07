@@ -6,7 +6,7 @@ catalog:
     humano:
       name: "Humano"
       description: "Raza registrada en PlayerCharacters. Sin bonificación racial fija en CharacterStats."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_humano.png"
       attributes:
         Perfil: "sin bonificación fija"
       advantages:
@@ -15,7 +15,7 @@ catalog:
     elfo:
       name: "Elfo"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Agilidad +2, Intelecto +1."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_elfo.png"
       attributes:
         Agilidad: "+2"
         Intelecto: "+1"
@@ -25,7 +25,7 @@ catalog:
     enano:
       name: "Enano"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Fuerza +1, Vitalidad +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_enano.png"
       attributes:
         Fuerza: "+1"
         Vitalidad: "+2"
@@ -35,7 +35,7 @@ catalog:
     angel:
       name: "Ángel"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Intelecto +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_angel.png"
       attributes:
         Intelecto: "+2"
       advantages:
@@ -44,7 +44,7 @@ catalog:
     demonio:
       name: "Demonio"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Intelecto +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_demonio.png"
       attributes:
         Intelecto: "+2"
       advantages:
@@ -53,7 +53,7 @@ catalog:
     orco:
       name: "Orco"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Fuerza +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_orco.png"
       attributes:
         Fuerza: "+2"
       advantages:
@@ -62,7 +62,7 @@ catalog:
     bestial:
       name: "Bestial"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Agilidad +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_bestial.png"
       attributes:
         Agilidad: "+2"
       advantages:
@@ -71,7 +71,7 @@ catalog:
     draconido:
       name: "Dracónido"
       description: "Raza registrada en PlayerCharacters. Bonificaciones de CharacterStats: Vitalidad +2."
-      image: ""
+      image: "aetherium:textures/gui/profiles/race_draconido.png"
       attributes:
         Vitalidad: "+2"
       advantages:
@@ -82,7 +82,7 @@ catalog:
       name: "Guerrero"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: guerrero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_guerrero.png"
       attributes:
         Rol: "dano"
         Fuerza: "8"
@@ -110,7 +110,7 @@ catalog:
       name: "Mago"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: mago."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_mago.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -132,7 +132,7 @@ catalog:
       name: "Hechicero"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: hechicero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_hechicero.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -155,7 +155,7 @@ catalog:
       name: "Arquero"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: arquero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_arquero.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -180,7 +180,7 @@ catalog:
       name: "Asesino"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: asesino."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_asesino.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -203,7 +203,7 @@ catalog:
       name: "Invocador"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: invocador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_invocador.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "4"
@@ -225,7 +225,7 @@ catalog:
       name: "Paladin"
       description: "Clase base de AETHERIUM. Rol sugerido: tanque. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: paladin."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_paladin.png"
       attributes:
         Rol: "tanque"
         Fuerza: "2"
@@ -247,7 +247,7 @@ catalog:
       name: "Monje"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: monje."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_monje.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -269,7 +269,7 @@ catalog:
       name: "Lancero"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: lancero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_lancero.png"
       attributes:
         Rol: "dano"
         Fuerza: "4"
@@ -291,7 +291,7 @@ catalog:
       name: "Sanador"
       description: "Clase base de AETHERIUM. Rol sugerido: sanador. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: sanador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_sanador.png"
       attributes:
         Rol: "sanador"
         Fuerza: "5"
@@ -314,7 +314,7 @@ catalog:
       name: "Berserker"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: berserker."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_berserker.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -336,7 +336,7 @@ catalog:
       name: "Espadachin"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: espadachin."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_espadachin.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -358,7 +358,7 @@ catalog:
       name: "Caballero"
       description: "Clase base de AETHERIUM. Rol sugerido: tanque. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: caballero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_caballero.png"
       attributes:
         Rol: "tanque"
         Fuerza: "6"
@@ -380,7 +380,7 @@ catalog:
       name: "Guardian"
       description: "Clase base de AETHERIUM. Rol sugerido: tanque. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: guardian."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_guardian.png"
       attributes:
         Rol: "tanque"
         Fuerza: "2"
@@ -401,7 +401,7 @@ catalog:
       name: "Centinela"
       description: "Clase base de AETHERIUM. Rol sugerido: tanque. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: centinela."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_centinela.png"
       attributes:
         Rol: "tanque"
         Fuerza: "2"
@@ -422,7 +422,7 @@ catalog:
       name: "Duelista"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: duelista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_duelista.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -443,7 +443,7 @@ catalog:
       name: "Samurai"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: samurai."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_samurai.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -464,7 +464,7 @@ catalog:
       name: "Ronin"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: ronin."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_ronin.png"
       attributes:
         Rol: "dano"
         Fuerza: "4"
@@ -485,7 +485,7 @@ catalog:
       name: "Gladiador"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: gladiador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_gladiador.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -506,7 +506,7 @@ catalog:
       name: "Pugilista"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: pugilista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_pugilista.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -527,7 +527,7 @@ catalog:
       name: "Ninja"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: ninja."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_ninja.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -548,7 +548,7 @@ catalog:
       name: "Cazador"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: cazador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_cazador.png"
       attributes:
         Rol: "dano"
         Fuerza: "5"
@@ -569,7 +569,7 @@ catalog:
       name: "Ballestero"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: ballestero."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_ballestero.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -590,7 +590,7 @@ catalog:
       name: "Tirador"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: tirador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_tirador.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -611,7 +611,7 @@ catalog:
       name: "Explorador"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: explorador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_explorador.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "6"
@@ -632,7 +632,7 @@ catalog:
       name: "Rastreador"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: rastreador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_rastreador.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
@@ -653,7 +653,7 @@ catalog:
       name: "Druida"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: druida."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_druida.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
@@ -674,7 +674,7 @@ catalog:
       name: "Chaman"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: chaman."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_chaman.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
@@ -695,7 +695,7 @@ catalog:
       name: "Elementalista"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: elementalista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_elementalista.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -716,7 +716,7 @@ catalog:
       name: "Piromante"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: piromante."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_piromante.png"
       attributes:
         Rol: "dano"
         Fuerza: "4"
@@ -737,7 +737,7 @@ catalog:
       name: "Criomante"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: criomante."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_criomante.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -758,7 +758,7 @@ catalog:
       name: "Electromante"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: electromante."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_electromante.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -779,7 +779,7 @@ catalog:
       name: "Nigromante"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: nigromante."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_nigromante.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -800,7 +800,7 @@ catalog:
       name: "Ilusionista"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: ilusionista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_ilusionista.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "5"
@@ -821,7 +821,7 @@ catalog:
       name: "Arcanista"
       description: "Clase base de AETHERIUM. Rol sugerido: dano. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: arcanista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_arcanista.png"
       attributes:
         Rol: "dano"
         Fuerza: "2"
@@ -842,7 +842,7 @@ catalog:
       name: "Alquimista"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: alquimista."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_alquimista.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
@@ -863,7 +863,7 @@ catalog:
       name: "Bardo"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: bardo."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_bardo.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "6"
@@ -884,7 +884,7 @@ catalog:
       name: "Sacerdote"
       description: "Clase base de AETHERIUM. Rol sugerido: sanador. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: sacerdote."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_sacerdote.png"
       attributes:
         Rol: "sanador"
         Fuerza: "2"
@@ -904,7 +904,7 @@ catalog:
       name: "Oraculo"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: oraculo."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_oraculo.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
@@ -924,7 +924,7 @@ catalog:
       name: "Domador"
       description: "Clase base de AETHERIUM. Rol sugerido: apoyo. Perfil inicial calculado por CharacterStats a nivel 1, raza neutral y sin evolución."
       lore: "Identificador oficial: domador."
-      image: ""
+      image: "aetherium:textures/gui/profiles/class_domador.png"
       attributes:
         Rol: "apoyo"
         Fuerza: "2"
