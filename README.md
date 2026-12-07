@@ -2,7 +2,9 @@
 
 Plugin Paper 1.21.4 / Java 21. Autoridad de comandos, permisos, catálogos y acciones de AETHERIUM UI 2.0.
 
-Versión actual: `0.3.8`.
+Versión actual: `0.3.9`.
+
+- Catálogo visual actualizado con retratos individuales para las 8 razas y 40 clases. Las imágenes se suministran mediante el mod cliente complementario `Aetherium-Visual-Assets-0.1.0.jar`.
 
 - `/aetherium`: abre el Nexus del jugador.
 - `/arquitecto`: abre el Centro de Control; requiere `aetherium.architect`.
