@@ -1,6 +1,6 @@
 # Catálogo AETHERIUM: datos tomados de Aetherium-Core-API y Skill-Forge.
 # Estadísticas base exactas de CharacterStats: nivel 1, raza neutral y sin evolución.
-# Los retratos individuales no existen en el antiguo mod de imágenes; image se deja vacío hasta importar el PNG correspondiente.
+# Retratos y clases recuperados del paquete aetherium-menu-images-0.4.7.jar; las rutas apuntan al mod complementario Aetherium-Visual-Assets-0.1.0.
 catalog:
   races:
     humano:
