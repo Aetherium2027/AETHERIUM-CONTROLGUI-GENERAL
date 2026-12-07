@@ -1,5 +1,10 @@
  # Changelog
 
+## 0.3.9
+- Asigna rutas de retrato a las 8 razas y 40 clases recuperadas del paquete visual 0.4.7.
+- Los recursos se cargan desde el mod cliente complementario Aetherium Visual Assets 0.1.0.
+
+
 ## 0.3.8
 - Devuelve errores de enrutamiento de habilidades al cliente si el espacio es inválido, Skill-Forge falta o el comando no pudo despacharse.
 - No confirma éxitos: Skill-Forge sigue siendo responsable de los mensajes y validaciones del lanzamiento.
