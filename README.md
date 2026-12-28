@@ -1,6 +1,6 @@
 # AETHERIUM Control GUI General
 
-Plugin Paper 1.21.4 / Java 21. Autoridad de comandos, permisos, catálogos y acciones de AETHERIUM UI 2.0.
+Plugin Paper 26.4.1 / Java 25. Autoridad de comandos, permisos, catálogos y acciones de AETHERIUM UI 2.0.
 
 Versión actual: `0.3.9`.
 
